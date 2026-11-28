@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "author": "Julio de Moura Stelzer",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot", "top": -30, "left": -210, "attrs": { "value": "512" } },
+    { "type": "wokwi-led", "id": "led", "top": -20, "left": 240, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "res", "top": 100, "left": 230, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "pot:VCC", "esp:3V3", "red", [] ],
+    [ "pot:GND", "esp:GND.1", "black", [] ],
+    [ "pot:SIG", "esp:D34", "green", [] ],
+    [ "esp:D25", "res:1", "blue", [] ],
+    [ "res:2", "led:A", "green", [] ],
+    [ "led:C", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}
